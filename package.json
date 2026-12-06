@@ -28,7 +28,10 @@
         "zip"
       ],
       "icon": "icon.png",
-      "category": "public.app-category.productivity"
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "NSAppleEventsUsageDescription": "Altitude uses Apple Events to display and control your currently playing Spotify track."
+      }
     },
     "nsis": {
       "installerIcon": "icon.ico",
