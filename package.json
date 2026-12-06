@@ -1,27 +1,46 @@
-name: Build Altitude (macOS)
-
-on:
-  push:
-    branches: [ main, master ]
-  workflow_dispatch:
-
-jobs:
-  build-mac:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: mkdir -p data && mv -f *.geojson data/ 2>/dev/null || true
-      - run: npm install
-      - run: sips -z 512 512 icon.png
-      - run: npx electron-builder --mac --arm64 --x64 --publish never
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: false
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Altitude-macOS
-          path: |
-            dist/*.dmg
-            dist/*.zip
+{
+  "name": "altitude",
+  "version": "1.0.0",
+  "description": "Altitude — Ambient flight focus timer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "build:mac": "electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "rcedit": "^5.0.2"
+  },
+  "build": {
+    "appId": "com.altitude.app",
+    "productName": "Altitude",
+    "afterPack": "./afterPack.js",
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico",
+      "signAndEditExecutable": false
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "icon.png",
+      "category": "public.app-category.productivity"
+    },
+    "nsis": {
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "*.png",
+      "data/**/*"
+    ]
+  }
+}
