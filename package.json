@@ -27,9 +27,6 @@
         "dmg",
         "zip"
       ],
-      "arch": [
-        "universal"
-      ],
       "icon": "icon.png",
       "category": "public.app-category.productivity"
     },
