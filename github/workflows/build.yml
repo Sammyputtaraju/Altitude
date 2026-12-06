@@ -1,0 +1,27 @@
+name: Build Altitude (macOS)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: mkdir -p data && mv -f *.geojson data/ 2>/dev/null || true
+      - run: npm install
+      - run: sips -z 512 512 icon.png
+      - run: npx electron-builder --mac --arm64 --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Altitude-macOS
+          path: |
+            dist/*.dmg
+            dist/*.zip
